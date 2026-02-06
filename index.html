@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>yo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>😂</text></svg>">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      animation: fadeInBody 1.2s ease;
+    }
+    @keyframes fadeInBody {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+    h1, .description, .custom-section, footer {
+      animation: fadeIn 1s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0;}
+      to { opacity: 1;}
+    }
+    h1 {
+      color: #333;
+      font-size: 2em;
+      margin-bottom: 16px;
+    }
+    .description {
+      color: #555;
+      margin-bottom: 32px;
+      font-size: 1.1em;
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #ffffff;
+      min-width: 240px;
+      box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+      z-index: 10;
+      border-radius: 8px;
+      padding: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .button-16 {
+      background: linear-gradient(90deg, #4285f4 0%, #34a853 100%);
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 12px 28px;
+      box-shadow: 0 2px 8px rgba(60,64,67,0.15);
+      transition: background 0.3s, box-shadow 0.3s;
+      outline: none;
+      margin: 8px 0;
+      white-space: nowrap;
+    }
+
+    .dropdown-content .button-16 {
+      width: 100%;
+      display: block;
+      margin: 4px 0;
+      padding: 10px 15px;
+      font-size: 14px;
+    }
+
+    .button-16:hover {
+      background: linear-gradient(90deg, #3367d6 0%, #0f9d58 100%);
+      box-shadow: 0 4px 16px rgba(60,64,67,0.18);
+    }
+
+    .custom-section {
+      margin-top: 40px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .custom-section h2 {
+      color: #333;
+      font-size: 1.3em;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .custom-form {
+      display: flex;
+      gap: 8px;
+    }
+    .custom-form input[type="url"] {
+      flex: 1;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 1em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>yo</h1>
+
+  <div class="dropdown">
+    <button class="button-16">yo ▼</button>
+    <div class="dropdown-content">
+      <button class="button-16" onclick="redirectToFixed()">Movies and Games</button>
+      <button class="button-16" onclick="redirectToAlternative()">Movies and Games 2nd</button>
+      <button class="button-16" onclick="redirectToPizza()">Pizza Frogiee One</button>
+      <button class="button-16" onclick="redirectToGeometry()">Geometry Dash</button>
+      <button class="button-16" onclick="redirectToMelo()">Melon Sandbox</button>
+      <button class="button-16" onclick="redirectToOneGames()">1Games io</button>
+      <button class="button-16" onclick="redirectToMC()">Minecraft</button>
+    </div>
+  </div>
+
+  <div class="custom-section">
+    <h2>Open Your Own Link</h2>
+    <form id="customLinkForm" class="custom-form">
+      <input type="url" id="customLink" placeholder="Enter a URL..." required>
+      <button type="submit" class="button-16" style="padding: 8px 20px;">Go</button>
+    </form>
+  </div>
+
+  <script>
+    function openInNewWindow(url) {
+      var win = window.open();
+      if (win && url) {
+        var iframe = win.document.createElement("iframe");
+        iframe.style.border = "none";
+        iframe.style.width = "100%";
+        iframe.style.height = "100%";
+        iframe.style.margin = "0";
+        iframe.src = url;
+        win.document.body.style.margin = "0";
+        win.document.body.style.height = "100vh";
+        win.document.body.style.overflow = "hidden";
+        win.document.body.appendChild(iframe);
+      }
+    }
+
+    function redirectToFixed() { openInNewWindow("https://wmath.vercel.app"); }
+    function redirectToAlternative() { openInNewWindow("https://wmath.pages.dev"); }
+    function redirectToPizza() { openInNewWindow("https://pizza.frogiee.one"); }
+    function redirectToGeometry() { openInNewWindow("https://azgames.io/geometry-dash"); }
+    function redirectToMelo() { openInNewWindow("https://melonsandbox.com"); }
+    function redirectToOneGames() { openInNewWindow("https://1games.io"); }
+    function redirectToMC() { openInNewWindow("https://eaglercraft.ir/"); }
+
+    document.getElementById('customLinkForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      var url = document.getElementById('customLink').value.trim();
+      if(url) openInNewWindow(url);
+    });
+  </script>
+</body>
+</html>
